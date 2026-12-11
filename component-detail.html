@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红石元件 · 红石科技</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f7f7f7; --card-bg: #ffffff;
+  --text: #1a1a1a; --text-soft: #444444;
+  --accent: #d43c3c; --accent-hover: #b82e2e;
+  --nav-bg: #ffffff; --border: #e5e5e5;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+[data-theme="dark"] {
+  --bg: #111111; --bg-soft: #1a1a1a; --card-bg: #1c1c1c;
+  --text: #f0f0f0; --text-soft: #bbbbbb;
+  --accent: #e84545; --accent-hover: #c73636;
+  --nav-bg: #0d0d0d; --border: #2a2a2a;
+  --shadow: 0 4px 20px rgba(232,69,69,0.15);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.75;
+  min-height: 100vh; display: flex; flex-direction: column;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-hover); }
+
+/* 导航栏 */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg); border-bottom: 1px solid var(--border);
+  padding: 0 40px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(8px);
+}
+.nav-left { display: flex; align-items: center; gap: 32px; }
+.nav-logo {
+  width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: 2px solid var(--border);
+  transition: transform 0.25s ease; text-decoration: none; image-rendering: pixelated;
+}
+.nav-logo img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.nav-logo:hover { transform: scale(1.1); }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { color: var(--text); font-size: 15px; font-weight: 500; position: relative; padding: 4px 0; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 2px; background: var(--accent); transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+
+.theme-switch {
+  display: flex; align-items: center; gap: 10px; margin-left: 16px; padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.theme-label { font-size: 13px; color: var(--text-soft); }
+.switch { position: relative; width: 50px; height: 26px; background: var(--border); border-radius: 30px; cursor: pointer; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.3s ease; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.switch.active { background: var(--accent); }
+.switch.active::after { transform: translateX(24px); }
+
+/* 面包屑 */
+.breadcrumb {
+  padding: 16px 40px; font-size: 13px; color: var(--text-soft);
+  border-bottom: 1px solid var(--border);
+}
+.breadcrumb a { font-weight: 600; }
+.breadcrumb .sep { margin: 0 8px; opacity: 0.5; }
+
+/* 主体 */
+.main { padding: 32px 40px 80px; max-width: 1080px; margin: 0 auto; width: 100%; }
+
+/* 顶部信息卡 */
+.top-card {
+  display: grid; grid-template-columns: 280px 1fr; gap: 36px;
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 16px; padding: 36px; margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+.top-card .img-box {
+  background: var(--bg-soft); border-radius: 12px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; min-height: 240px;
+}
+.top-card .img-box img {
+  width: 200px; height: 200px; object-fit: contain;
+  filter: drop-shadow(4px 8px 0 rgba(0,0,0,0.2));
+}
+.top-card .info { display: flex; flex-direction: column; }
+.top-card .cat-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  background: rgba(212,60,60,0.1); color: var(--accent);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  align-self: flex-start; margin-bottom: 14px;
+}
+.top-card h1 { font-size: 34px; font-weight: 900; margin-bottom: 4px; letter-spacing: 1px; }
+.top-card .en-name { font-size: 14px; color: var(--text-soft); font-family: Consolas, monospace; margin-bottom: 18px; }
+.top-card .summary { font-size: 15px; color: var(--text); line-height: 1.85; margin-bottom: 20px; }
+.top-card .meta-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px; margin-top: auto;
+}
+.top-card .meta-item {
+  background: var(--bg-soft); border-radius: 8px; padding: 10px 12px;
+  border: 1px solid var(--border);
+}
+.top-card .meta-item .label { font-size: 11px; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; }
+.top-card .meta-item .value { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--text); }
+
+/* 板块 */
+.section {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px 32px; margin-bottom: 22px;
+}
+.section h2 {
+  font-size: 20px; font-weight: 800; margin-bottom: 14px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.section h2 .icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(212,60,60,0.12); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.section p { margin-bottom: 12px; font-size: 14.5px; }
+.section strong { color: var(--accent); font-weight: 700; }
+.section ul, .section ol { padding-left: 22px; margin-bottom: 10px; }
+.section li { margin-bottom: 6px; font-size: 14px; }
+
+/* 使用方式卡片 */
+.use-grid { display: grid; gap: 12px; }
+.use-item {
+  padding: 14px 16px; background: var(--bg-soft);
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+}
+.use-item .step { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.use-item .desc { font-size: 14px; }
+
+/* 实际用途 */
+.use-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.use-case {
+  border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; background: var(--bg-soft);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.use-case:hover { transform: translateY(-2px); border-color: var(--accent); }
+.use-case .case-img {
+  width: 100%; aspect-ratio: 16/9; overflow: hidden;
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+}
+.use-case .case-img img { width: 100%; height: 100%; object-fit: cover; }
+.use-case .case-body { padding: 12px 14px; }
+.use-case .case-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.use-case .case-desc { font-size: 12.5px; color: var(--text-soft); line-height: 1.6; }
+
+/* 导航按钮 */
+.nav-btns {
+  display: flex; gap: 12px; margin-top: 8px;
+}
+.nav-btn {
+  flex: 1; padding: 12px 16px; background: var(--card-bg);
+  border: 1px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-align: center;
+  transition: all 0.2s;
+}
+.nav-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.nav-btn.back { flex: 0 0 auto; padding: 12px 24px; }
+
+/* 404 */
+.not-found { text-align: center; padding: 80px 20px; }
+.not-found h2 { font-size: 28px; color: var(--accent); margin-bottom: 12px; }
+.not-found p { color: var(--text-soft); margin-bottom: 24px; }
+
+/* 页脚 */
+.footer { text-align: center; font-size: 12px; color: var(--text-soft); padding: 20px; border-top: 1px solid var(--border); }
+
+@media (max-width: 768px) {
+  .nav { padding: 0 16px; height: 58px; }
+  .nav-left { gap: 14px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 13px; }
+  .breadcrumb { padding: 12px 16px; }
+  .main { padding: 20px 16px 60px; }
+  .top-card { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
+  .top-card .img-box { min-height: 180px; }
+  .top-card .img-box img { width: 160px; height: 160px; }
+  .top-card h1 { font-size: 26px; }
+  .section { padding: 20px; }
+  .theme-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-left">
+    <a href="index.html" class="nav-logo" title="回到首页">
+      <img src="images/logo.png" alt="Logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="components.html">红石元件</a></li>
+      <li><a href="tips.html">进阶必看</a></li>
+      <li><a href="about.html">关于创作者</a></li>
+    </ul>
+  </div>
+  <div class="theme-switch">
+    <span class="theme-label" id="themeLabel">红白</span>
+    <div class="switch" id="themeSwitch"></div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="components.html">红石元件</a>
+  <span class="sep">›</span>
+  <span id="crumbName">加载中...</span>
+</div>
+
+<main class="main" id="mainContent">正在加载...</main>
+
+<div class="footer">本站内容仅供学习参考 · Minecraft © Mojang Studios</div>
+
+<script>
+  /* ========= 主题切换 ========= */
+  const switchBtn = document.getElementById('themeSwitch');
+  const label = document.getElementById('themeLabel');
+  const THEME_KEY = 'oracleaf-redstone-theme';
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    switchBtn.classList.toggle('active', theme === 'dark');
+    if (label) label.textContent = theme === 'dark' ? '红黑' : '红白';
+    localStorage.setItem(THEME_KEY, theme);
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+  switchBtn.addEventListener('click', () => {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ========= 元件数据库 ========= */
+  // 铁轨使用 2D 图的 id 集合
+  const RAIL_2D = { detector_rail:'detector_rail_2d.png', activator_rail:'activator_rail_2d.png', powered_rail:'powered_rail_2d.png' };
+
+  const DB = {
+redstone_torch:{name:'红石火把',en:'Redstone Torch',cat:'信号源',catIcon:'⚡',summary:'红石火把是最基础的**持续信号源**，永久输出15级红石能量。反相器、钟、锁存器的核心。',image:'redstone_torch_3d.png',meta:[{label:'红石信号',value:'恒亮 15'},{label:'可放置',value:'方块/墙面'},{label:'可反转',value:'上方信号熄灭'},{label:'爆炸抗性',value:'5'}],detail:`• 极性：竖直放置强充能四周，贴墙给墙面信号。• 被熄灭：上方方块接信号火把熄灭。• 熄灭延迟 1 tick，点亮也 1 tick。• 两个火把互相控制可做简易钟，但频率过快会"烧毁"。`,use:[{step:'STEP 1',desc:'右键方块顶面放竖直火把，侧面放墙上火把。'},{step:'STEP 2',desc:'竖直火把给周围 4 方向红石粉、中继器供电。'},{step:'STEP 3',desc:'火把上方放受信号控制的方块做反相器。'},{step:'STEP 4',desc:'用漏斗或比较器作为点火把的电源做稳定钟或锁存器。'}],uses:[{title:'反相器',desc:'火把被上方信号熄灭 = NOT 门。'},{title:'RS 锁存器',desc:'两个火把+拉杆组成记忆状态。'},{title:'简易钟',desc:'红石粉+火把+中继器形成环振荡。'}]},
+redstone_block:{name:'红石块',en:'Redstone Block',cat:'信号源',catIcon:'⚡',summary:'红石块是永久强充能方块，向所有相邻方向输出15级信号。可被活塞推动但不会被任何信号熄灭。',image:'redstone_block_3d.png',meta:[{label:'红石信号',value:'15 级 (强充能)'},{label:'可被活塞推',value:'可以'},{label:'堆叠',value:'是'},{label:'爆炸抗性',value:'5'}],detail:`• 由 9 红石粉合成。• 可与比较器联用读取方块状态。• 红石块不会被任何逻辑改变状态，适合恒定电源+可移动方案。`,use:[{step:'STEP 1',desc:'工作台用 9 个红石粉合成红石块。'},{step:'STEP 2',desc:'活塞推动红石块经过红石粉点亮/熄灭电路。'},{step:'STEP 3',desc:'粘性活塞+红石块做可移动信号源。'}],uses:[{title:'移动电源',desc:'活塞推红石块切换电路通断。'},{title:'T 触发器',desc:'红石块+比较器构造翻转。'},{title:'恒压源',desc:'替代火把做永久强充能。'}]},
+lever:{name:'拉杆',en:'Lever',cat:'信号源',catIcon:'⚡',summary:'拉杆是手动切换式输入源，点击一次切换开关状态。拉下强充能15，推起完全关闭。有记忆。',image:'lever_3d.png',meta:[{label:'红石信号',value:'15 (开) / 0 (关)'},{label:'手动操作',value:'右键切换'},{label:'可被方块更新',value:'是'},{label:'爆炸抗性',value:'5'}],detail:`• 给附着面强充能，同时周围红石粉供电。• 电路"总开关"或"模式切换器"最常见。• 可用命令方块设置状态 (/setblock)，自动化控制点。`,use:[{step:'STEP 1',desc:'拉杆放在方块顶面或侧面。'},{step:'STEP 2',desc:'右键切换状态（拉下=开，推起=关）。'},{step:'STEP 3',desc:'拉杆强充能可直接驱动 15 格内红石粉。'}],uses:[{title:'电路总开关',desc:'大型农场/机器主控。'},{title:'RS 锁存',desc:'两个拉杆+火把组成 Set/Reset。'},{title:'模式切换',desc:'多机器共用一套电路。'}]},
+stone_button:{name:'石按钮',en:'Stone Button',cat:'信号源',catIcon:'⚡',summary:'石按钮是按下触发、自动弹起的瞬时输入源。输出15级信号约1秒后自动关闭。仅手动触发。',image:'stone_button_3d.png',meta:[{label:'红石信号',value:'15 (按下)'},{label:'自动弹起',value:'1 秒'},{label:'实体触发',value:'否(仅手动)'},{label:'爆炸抗性',value:'5.5'}],detail:`• 只被玩家点击触发，不会被掉落物/生物意外触发。• 弹起时间约 1 秒。• 可用发射器射箭触发对面按钮（远程触发）。`,use:[{step:'STEP 1',desc:'右键放置在方块侧面。'},{step:'STEP 2',desc:'空手点击按下，1 秒后自动弹起。'},{step:'STEP 3',desc:'发出脉冲信号，适合触发一次性动作。'}],uses:[{title:'开门系统',desc:'经典密码门、单按钮开铁门。'},{title:'TNT 触发器',desc:'按钮+红石粉+TNT 简易触发。'},{title:'选择器',desc:'多按钮选择电路分支。'}]},
+oak_button:{name:'木按钮',en:'Wooden Button',cat:'信号源',catIcon:'⚡',summary:'木按钮和石按钮几乎一样，但可以被箭矢触发——发射器发射的箭、骷髅射出的箭都能让木按钮按下。',image:'oak_button_3d.png',meta:[{label:'红石信号',value:'15 (按下)'},{label:'自动弹起',value:'1.5 秒'},{label:'箭矢可触发',value:'是'},{label:'爆炸抗性',value:'0.5'}],detail:`• 箭矢触发：任何箭（含发射器的箭）命中木按钮都会让它按下。• 弹起时间略长（约 1.5 秒）。• 适合红石远程感应。`,use:[{step:'STEP 1',desc:'放置木按钮在方块侧面。'},{step:'STEP 2',desc:'用弓箭或发射器射向按钮。'},{step:'STEP 3',desc:'命中后按钮按下约 1.5 秒后弹起。'}],uses:[{title:'远程触发',desc:'发射器+木按钮跨距离信号。'},{title:'自动靶场',desc:'靶子+按钮+统计电路。'},{title:'怪物陷阱',desc:'骷髅射手自动触发陷阱。'}]},
+light_weighted_pressure_plate:{name:'轻质压力板',en:'Light Pressure Plate',cat:'信号源',catIcon:'⚡',summary:'轻质压力板任何实体站上来都会输出信号，强度=1+实体数。重质压力板需实体≥10才触发。',image:'light_weighted_pressure_plate_3d.png',meta:[{label:'红石信号',value:'1 + 实体数'},{label:'触发条件',value:'任意实体'},{label:'可推动',value:'是'},{label:'爆炸抗性',value:'0.5'}],detail:`• 轻质：只要有实体就触发。• 重质：实体数≥10才触发，适合检测大量掉落物。• 都能被活塞推动。• 放置在门上是经典自动开门方案。`,use:[{step:'STEP 1',desc:'放在方块顶面。'},{step:'STEP 2',desc:'让自己/生物/掉落物走到上面。'},{step:'STEP 3',desc:'漏斗收集掉落物在压力板上保持信号。'}],uses:[{title:'自动开门',desc:'门+压力板组合最经典方案。'},{title:'刷怪农场',desc:'检测怪物数量控制效率。'},{title:'物品计数',desc:'重质压力板检测大量掉落物。'}]},
+tripwire_hook:{name:'绊线钩',en:'Tripwire Hook',cat:'信号源',catIcon:'⚡',summary:'绊线钩需要成对使用，钩之间拉线。实体碰线时两钩同时输出15级信号。经典陷阱装置。',image:'tripwire_hook_3d.png',meta:[{label:'红石信号',value:'15 (触发时)'},{label:'触发方式',value:'实体碰线'},{label:'需要成对',value:'是'},{label:'爆炸抗性',value:'0'}],detail:`• 两个钩放同一水平高度。• 中间放蜘蛛丝防水流破坏。• 线被破坏（方块更新）也会触发一次信号。• 可被剪破坏。`,use:[{step:'STEP 1',desc:'两个方块侧面各放一个绊线钩（对齐同高）。'},{step:'STEP 2',desc:'用线连起来。'},{step:'STEP 3',desc:'玩家/生物/物品接触线时两钩同时发出 15 级信号。'}],uses:[{title:'陷阱',desc:'经典 TNT+绊线钩陷阱。'},{title:'自动通知',desc:'检测玩家踏入区域。'},{title:'怪物触发装置',desc:'刷怪塔入口自动触发。'}]},
+target:{name:'靶子',en:'Target',cat:'信号源/检测',catIcon:'🎯',summary:'靶子在被弹射物命中时输出1-15级红石信号，强度取决于命中位置：靶心=15，外圈=1。',image:'target_3d.png',meta:[{label:'红石信号',value:'1-15 (命中点)'},{label:'触发方式',value:'弹射物命中'},{label:'可推动',value:'是'},{label:'爆炸抗性',value:'1'}],detail:`• 信号衰减：靶心 15 → 外圈 1（每 4 像素格 = 1 级）。• 箭、雪球、烟花、三叉戟、鸡蛋等都能触发。• 可做远程输入。`,use:[{step:'STEP 1',desc:'放在方块面。'},{step:'STEP 2',desc:'用箭/雪球/三叉戟射中。'},{step:'STEP 3',desc:'红石粉从靶子接出得到不同强度信号。'},{step:'STEP 4',desc:'比较器读取精确信号。'}],uses:[{title:'射箭练习场',desc:'靶子+音符盒+发射器做自动练习场。'},{title:'信号精细控制',desc:'不同命中点不同强度信号。'},{title:'远程输入',desc:'玩家射箭远程触发。'}]},
+daylight_detector:{name:'阳光探测器',en:'Daylight Detector',cat:'信号源',catIcon:'☀',summary:'根据天空光照等级输出信号。白天强（15），夜晚弱（0-5）。右键反转后白天弱夜晚强。夜间自动照明必备。',image:'daylight_detector_3d.png',meta:[{label:'红石信号',value:'0-15 (光照等级)'},{label:'可反转',value:'右键切换'},{label:'需露天',value:'是'},{label:'爆炸抗性',value:'3'}],detail:`• 只在露天工作，上方方块遮挡完全失效。• 正常模式：白天强夜晚弱。• 反转模式：白天弱夜晚强。• 反转=最经典"天黑自动开灯"。`,use:[{step:'STEP 1',desc:'户外露天方块顶面。'},{step:'STEP 2',desc:'右键切换正常/反转模式。'},{step:'STEP 3',desc:'白天夜晚切换输出不同强度。'},{step:'STEP 4',desc:'比较器读取精确强度。'}],uses:[{title:'夜间自动照明',desc:'反转模式+红石灯=夜间自动开灯。'},{title:'昼夜农场',desc:'检测夜晚切换农场工作模式。'},{title:'天气检测',desc:'下雨时光照略降，比较器探测。'}]},
+redstone_dust:{name:'红石粉',en:'Redstone Dust',cat:'信号传输',catIcon:'🔗',summary:'最基础的信号传输介质。铺设在方块顶面传递信号，最多15格（每格衰减1级）。',image:'redstone_dust_3d.png',meta:[{label:'信号衰减',value:'每格 -1'},{label:'最大距离',value:'15 格 (15→0)'},{label:'可跨格',value:'水平+微跳'},{label:'爆炸抗性',value:'0'}],detail:`• 信号从源点向四周扩散，15 格后强度归零。• 可自动"跳"上/下相邻 1 格高度差。• 自动连接周围红石粉/比较器/中继器/拉杆/按钮/火把。• 水冲掉会掉落。`,use:[{step:'STEP 1',desc:'手持红石粉右键方块顶面铺设。'},{step:'STEP 2',desc:'自动连接周围 4 方向同类。'},{step:'STEP 3',desc:'每格衰减 1 级，需强充能或中继器续接。'}],uses:[{title:'电路布线',desc:'一切红石电路的"线"。'},{title:'信号路由',desc:'利用自动连接做分支。'},{title:'延迟元件',desc:'本身有 1 tick 延迟。'}]},
+repeater:{name:'中继器',en:'Redstone Repeater',cat:'信号传输',catIcon:'🔗',summary:'信号中继+方向锁定+延迟可调三件套。信号续接、单向传输、1-4 tick 延迟、侧方锁定做锁存器。',image:'repeater_3d.png',meta:[{label:'信号方向',value:'A→B (单向)'},{label:'延迟',value:'1 / 2 / 3 / 4 tick'},{label:'信号放大',value:'恢复至 15'},{label:'锁定功能',value:'侧方强充能'}],detail:`• 默认 1 tick 延迟，点击切换 1-4 tick。• 锁定：侧面接强充能时锁死当前状态（锁存器关键）。• 单向：信号从圆点端进，杆端出。`,use:[{step:'STEP 1',desc:'放置中继器，箭头指向信号方向（圆点进，杆出）。'},{step:'STEP 2',desc:'右键切换延迟级数。'},{step:'STEP 3',desc:'红石块或其他强充能给侧面=锁定状态。'}],uses:[{title:'信号续接',desc:'解决 15 格衰减无限延长电路。'},{title:'单向阀',desc:'防止信号回流。'},{title:'延迟元件',desc:'精确延时 1-4 tick。'},{title:'锁存器',desc:'侧方强充能锁定状态做记忆。'}]},
+comparator:{name:'比较器',en:'Redstone Comparator',cat:'信号传输',catIcon:'🔗',summary:'最精密的信号读取/比较/减法元件。读取容器状态输出信号；比较/减法运算；模拟信号处理核心。',image:'comparator_3d.png',meta:[{label:'模式',value:'比较 / 减法 (右键切换)'},{label:'容器读取',value:'是'},{label:'信号方向',value:'A+B → C'},{label:'延迟',value:'1 tick'}],detail:`• 比较模式：A≥B 时输出 C=A；A<B 时 C=0。• 减法模式：C = max(0, A - B)，杆伸出为减法。• 容器读取：正前方对容器时根据物品数量输出信号强度。`,use:[{step:'STEP 1',desc:'放置比较器，圆点端进，尖端出。'},{step:'STEP 2',desc:'右键切换比较/减法模式（看尖端小杆是否伸出）。'},{step:'STEP 3',desc:'正前方对准容器读取物品量信号。'},{step:'STEP 4',desc:'A（正前）B（两侧）输入比较/减法运算输出 C。'}],uses:[{title:'物品计数',desc:'读取漏斗/箱子的物品数量。'},{title:'信号比较',desc:'A≥B 才导通，阈值判断。'},{title:'T 触发器',desc:'红石块+比较器做翻转。'},{title:'模拟信号处理',desc:'加减运算、信号整形。'}]},
+piston:{name:'活塞',en:'Piston',cat:'执行器',catIcon:'🔧',summary:'接收红石信号向前推出1格，收回时留下被推方块。不能推基岩/箱子/熔炉/发射器/粘性活塞等。可推多个方块（最多12格）。',image:'piston_3d.png',meta:[{label:'推伸距离',value:'1 格'},{label:'推出方向',value:'任意方向'},{label:'可推动实体',value:'否 (仅方块)'},{label:'爆炸抗性',value:'1.5'}],detail:`• 不能推：基岩、传送门框架、箱子、熔炉、酿造台、发射器、投掷器、漏斗、音符盒、红石块、粘液块、TNT、爬行者。• 可推多个方块最多 12 格但路径上有不能推的就整体不动。`,use:[{step:'STEP 1',desc:'放置活塞，活塞杆朝想要推动的方向。'},{step:'STEP 2',desc:'给活塞接任意侧面（含活塞头后方方块）电信号。'},{step:'STEP 3',desc:'活塞推出前方 1 格，切断信号后收回。'}],uses:[{title:'推拉门',desc:'最经典的活塞门方案。'},{title:'移动电源',desc:'活塞推红石块切换电路。'},{title:'农场结构',desc:'切换农场结构。'}]},
+sticky_piston:{name:'粘性活塞',en:'Sticky Piston',cat:'执行器',catIcon:'🔧',summary:'和活塞一样推出方块，但收回时把最前方方块也拉回来。粘液块+粘性活塞是飞行器核心。',image:'sticky_piston_3d.png',meta:[{label:'特性',value:'推出+拉回方块'},{label:'合成',value:'活塞 + 粘液球'},{label:'可推实体',value:'否'},{label:'爆炸抗性',value:'1.5'}],detail:`• 推出行为和普通活塞完全一样，但收回时拉回前方那一个方块。• 粘性活塞+粘液块=飞行器核心。• 不能拉的方块粘性活塞也拉不动。`,use:[{step:'STEP 1',desc:'工作台用 1 粘液球 + 1 活塞合成粘性活塞。'},{step:'STEP 2',desc:'放置粘性活塞朝向推拉方向。'},{step:'STEP 3',desc:'信号推出；切断收回同时拉回前方方块。'}],uses:[{title:'飞行器',desc:'粘性活塞+粘液块做可移动结构。'},{title:'自动农场',desc:'推拉南瓜/西瓜/甘蔗收割器。'},{title:'可伸缩桥',desc:'过河/岩浆的移动桥。'}]},
+redstone_lamp:{name:'红石灯',en:'Redstone Lamp',cat:'执行器',catIcon:'🔧',summary:'接收信号就亮的反馈方块。接信号时永久强充能点亮，点亮的红石灯会接力周围其他红石灯。',image:'redstone_lamp_3d.png',meta:[{label:'通电状态',value:'接收信号时亮'},{label:'亮度',value:'15 (满亮)'},{label:'发光颜色',value:'暖红'},{label:'爆炸抗性',value:'1.5'}],detail:`• 接任意方向信号时永久强充能点亮。• 点亮的红石灯会给周围其他红石灯"接力"，大面积灯会整片亮。• 阳光探测器（反转）+ 红石灯 = 经典夜间自动照明。`,use:[{step:'STEP 1',desc:'放置红石灯。'},{step:'STEP 2',desc:'接任意红石信号即可点亮（消失熄灭）。'},{step:'STEP 3',desc:'想"记住"点亮状态需加锁存器。'}],uses:[{title:'自动路灯',desc:'阳光探测器（反转）+ 红石灯。'},{title:'电路指示',desc:'显示电路分支当前状态。'},{title:'建筑氛围',desc:'装饰红光光源。'}]},
+note_block:{name:'音符盒',en:'Note Block',cat:'执行器',catIcon:'🔊',summary:'被红石信号激活或点击时发出音乐音符。25 种音高+不同敲击乐器（由下方方块类型决定）。',image:'note_block_3d.png',meta:[{label:'音高',value:'0-24 (25 个)'},{label:'触发',value:'红石信号 / 点击'},{label:'乐器',value:'由下方方块决定'},{label:'爆炸抗性',value:'0'}],detail:`乐器规则：空气=钢琴，砂岩=鼓，石头=大鼓，玻璃=铃，木头=贝斯，金块=铃声，钻石块=钟片，翡翠块=吉他，黏土块=长笛，骨头=管风琴，紫珀=电子琴。`,use:[{step:'STEP 1',desc:'合成：木板×8 + 红石粉×1。'},{step:'STEP 2',desc:'右键切换音高。'},{step:'STEP 3',desc:'下方放特定方块改变乐器。'},{step:'STEP 4',desc:'红石时钟依次触发演奏曲子。'}],uses:[{title:'自动音乐',desc:'红石时钟+音符盒组合演奏。'},{title:'电路反馈',desc:'信号变化时发出提示音。'},{title:'密码门反馈',desc:'按对密码组合时播放正确音符。'}]},
+observer:{name:'观察者',en:'Observer',cat:'检测',catIcon:'👁',summary:'方块更新检测器——检测正前方方块状态变化，然后向背后输出 1 tick 脉冲。高频/自动化系统核心。',image:'observer_3d.png',meta:[{label:'触发条件',value:'前方方块更新'},{label:'输出',value:'背后 1 tick 脉冲'},{label:'方向',value:'箭头指向被观测面'},{label:'爆炸抗性',value:'3.5'}],detail:`触发：放置/破坏方块、活塞推方块、流体流动、红石信号改变、熔炉燃烧完成、音符盒点击、阳光探测器光照变化、比较器信号变化等。观察者本身会让前方方块产生更新——不能对着自己脸放。`,use:[{step:'STEP 1',desc:'放置观察者（合成：圆石×6+红石粉×2+石英×1）。'},{step:'STEP 2',desc:'箭头指向监测方向。'},{step:'STEP 3',desc:'前方方块更新时背面发出 1 tick 脉冲。'},{step:'STEP 4',desc:'中继器把 1 tick 脉冲变成长脉冲或锁定。'}],uses:[{title:'高频时钟',desc:'观察者对观察者=2 tick 高速时钟。'},{title:'农场检测',desc:'检测作物成熟自动收割。'},{title:'活塞脉冲延长',desc:'粘性活塞+观察者=脉冲锁存。'},{title:'生物探测器',desc:'检测羊吃草、村民作物等。'}]},
+sculk_sensor:{name:'幽匿感测体',en:'Sculk Sensor',cat:'检测',catIcon:'👁',summary:'振动检测器——监听附近（9格半径）的振动事件输出对应强度信号。冷却时间 40 tick（2秒）。',image:'sculk_sensor_3d.png',meta:[{label:'触发范围',value:'9 格球半径'},{label:'信号强度',value:'振动距离反比'},{label:'冷却',value:'40 tick (2 秒)'},{label:'爆炸抗性',value:'3'}],detail:`• 检测玩家走路、物品掉落、方块破坏/放置、射箭、吃食物等几乎所有"动作"振动。• 2 秒冷却期间不响应新振动。• 可被"校准幽匿感测体"升级。`,use:[{step:'STEP 1',desc:'放置在方块侧面。'},{step:'STEP 2',desc:'让玩家/生物在 9 格范围内做动作。'},{step:'STEP 3',desc:'根据动作距离远近输出不同强度红石信号。'}],uses:[{title:'玩家接近检测',desc:'更广范围的人体感应。'},{title:'箭靶场',desc:'射箭触发。'},{title:'陷阱自动触发',desc:'检测玩家进入区域。'}]},
+calibrated_sculk_sensor:{name:'校正幽匿感测体',en:'Calibrated Sculk Sensor',cat:'检测',catIcon:'👁',summary:'高级版幽匿感测体——正前方放染色羊毛决定监听哪种振动类型（不同颜色=不同类型）。',image:'calibrated_sculk_sensor_3d.png',meta:[{label:'监听类型',value:'附近羊毛配置'},{label:'范围',value:'9 格'},{label:'冷却',value:'40 tick'},{label:'爆炸抗性',value:'3'}],detail:`• 正前方放特定染色羊毛选择监听类型。• 无羊毛时监听所有振动。• 监听类型包括步数、放置/破坏、流体、射箭、吃食物、受伤、音效、物品掉落等。`,use:[{step:'STEP 1',desc:'合成：1 幽匿感测体 + 3 紫水晶簇 + 1 黑石。'},{step:'STEP 2',desc:'放置后在正前方放特定染色羊毛（选择监听类型）。'},{step:'STEP 3',desc:'监听对应类型的振动事件。'}],uses:[{title:'精准生物检测',desc:'只监听怪物脚步忽略物品掉落。'},{title:'红石事件监听',desc:'只监听方块更新。'}]},
+lectern:{name:'讲台',en:'Lectern',cat:'检测',catIcon:'📖',summary:'书与笔放置方块，玩家翻书时讲台通过比较器输出信号强度（翻页越多信号越强，最多 15）。翻页密码门方案。',image:'lectern_3d.png',meta:[{label:'红石信号',value:'翻页数 (0-15)'},{label:'触发方式',value:'玩家翻书'},{label:'需要',value:'书与笔'},{label:'爆炸抗性',value:'3'}],detail:`• 合成：4 木板 + 1 书架。• 玩家翻到第几页比较器输出多少级信号。• 书籍可写任意多页但讲台最多读 15 页。• 翻完再翻回到第 1 页 = 0。`,use:[{step:'STEP 1',desc:'合成讲台。'},{step:'STEP 2',desc:'里面放书与笔。'},{step:'STEP 3',desc:'接比较器读取信号强度。'},{step:'STEP 4',desc:'翻到目标页 → 比较器输出对应信号。'}],uses:[{title:'翻页密码门',desc:'翻到特定页数才开门。'},{title:'菜单选择器',desc:'多页书=多输出状态。'},{title:'装饰',desc:'图书馆/演讲台。'}]},
+dispenser:{name:'发射器',en:'Dispenser',cat:'自动处理',catIcon:'📦',summary:'物品发射器——接收信号时从背包取一个物品"发射"出去。发射方式取决于物品类型（箭=射箭、水=放水、TNT=点燃投掷）。',image:'dispenser_3d.png',meta:[{label:'红石触发',value:'强/弱充能'},{label:'每次',value:'发射 1 个'},{label:'可堆叠',value:'否'},{label:'爆炸抗性',value:'3.5'}],detail:`发射规则：箭射出直线飞行；水/岩浆桶放水源（空桶收回）；TNT点燃并投掷2秒后爆；方块放前方；骨头/小麦/种子催熟动物；玻璃瓶装水/岩浆源；剪+树叶/藤蔓剪切。`,use:[{step:'STEP 1',desc:'合成发射器（7 圆石 + 1 弓 + 1 红石粉）。'},{step:'STEP 2',desc:'放入物品到发射器背包（9 格）。'},{step:'STEP 3',desc:'给发射器接红石信号（背后/侧面/上方）。'},{step:'STEP 4',desc:'每次接收信号发射一个物品。'}],uses:[{title:'弓箭塔',desc:'全自动射箭防御。'},{title:'自动供水',desc:'浇灭凋零/刷黑曜石。'},{title:'TNT 加农炮',desc:'发射器+TNT+爆炸堆叠。'},{title:'农场自动化',desc:'作物收集、动物催熟。'}]},
+dropper:{name:'投掷器',en:'Dropper',cat:'自动处理',catIcon:'📦',summary:'和发射器区别：不"使用"物品，只简单喷射成掉落物。可堆叠。适合物品分类、投掷、转移。',image:'dropper_3d.png',meta:[{label:'行为',value:'喷出掉落物'},{label:'与发射器区别',value:'不特殊处理物品'},{label:'可堆叠',value:'是'},{label:'爆炸抗性',value:'3.5'}],detail:`• 一律把物品变成掉落物喷射出去。• 发出的物品可进入漏斗被收集。• 可堆叠（发射器不能）。• 对着另一个投掷器可做链式传输。`,use:[{step:'STEP 1',desc:'合成投掷器（7 圆石 + 1 红石粉）。'},{step:'STEP 2',desc:'放入物品，接红石信号。'},{step:'STEP 3',desc:'每次触发喷出一个掉落物到前方。'}],uses:[{title:'物品分类机',desc:'投掷器+漏斗+比较器分类。'},{title:'链式传输',desc:'投掷器对着投掷器做物品链。'},{title:'自动打包',desc:'投到漏斗打包进箱。'}]},
+hopper:{name:'漏斗',en:'Hopper',cat:'自动处理',catIcon:'📦',summary:'物品吸入器+自动分配器——上方掉落物被吸入，导入指向容器。接信号时锁定（停止传送）。比较器可读取物品数量。',image:'hopper_3d.png',meta:[{label:'物品吸入',value:'上方掉落物'},{label:'传送速率',value:'8 item / 秒'},{label:'红石控制',value:'接信号时锁住'},{label:'爆炸抗性',value:'24'}],detail:`• 合成 5 铁锭 + 1 箱子。• 接红石信号时**暂停所有传送**（锁定）。• 比较器从侧面输入信号时读取物品总数输出对应强度——物品计数核心方案。• 漏斗链：多个漏斗相连可做 FIFO 流水线。`,use:[{step:'STEP 1',desc:'合成漏斗（5 铁锭 + 1 箱子）。'},{step:'STEP 2',desc:'放置漏斗，箭头方向指向接收容器。'},{step:'STEP 3',desc:'上方掉落物被自动吸入并导入目标容器。'},{step:'STEP 4',desc:'接红石信号=锁定（暂停传送）。'},{step:'STEP 5',desc:'比较器读取物品数量。'}],uses:[{title:'自动农场收集',desc:'作物掉落入漏斗进箱。'},{title:'物品分类机',desc:'漏斗+比较器+投掷器分类。'},{title:'熔炉自动加料',desc:'漏斗给熔炉上料、导出成品。'},{title:'物品计数',desc:'精确统计物品数量。'}]},
+tnt:{name:'TNT',en:'TNT',cat:'自动处理',catIcon:'💥',summary:'可点燃的爆炸方块——红石信号、火、熔岩、爆炸波及、打火石均可点燃，2秒后爆炸半径约4格。红石生电核心。',image:'tnt_3d.png',meta:[{label:'点燃时间',value:'2 秒'},{label:'爆炸半径',value:'约 4 格'},{label:'红石触发',value:'是'},{label:'掉落率',value:'玩家点燃 100%'}],detail:`点燃方式：红石信号、火、熔岩、附近爆炸（其他 TNT、苦力怕、床炸、末影水晶等）、打火石、发射器发射 TNT 点燃投掷。合成 5 火药 + 4 沙子。`,use:[{step:'STEP 1',desc:'合成 TNT（5 火药 + 4 沙子）。'},{step:'STEP 2',desc:'放置 TNT，接任意红石信号。'},{step:'STEP 3',desc:'点燃后冒烟+抖动，2 秒后爆炸。'}],uses:[{title:'TNT 复制',desc:'生电核心——一次信号复制出 TNT 阵列。'},{title:'TNT 加农炮',desc:'发射器+TNT+爆炸堆叠。'},{title:'珍珠炮蓄力',desc:'多轮 TNT 爆炸给珍珠叠加速度。'},{title:'采矿/清场',desc:'手动或自动清理地形。'}]},
+detector_rail:{name:'探测铁轨',en:'Detector Rail',cat:'容器与生产',catIcon:'🚂',summary:'铁轨上的压力板——矿车经过时发信号，停在上面时持续输出。用于铁路自动门、停靠站、矿车检测。',image:'detector_rail_2d.png',meta:[{label:'触发条件',value:'矿车经过/停留'},{label:'红石信号',value:'15 (持续)'},{label:'可推动',value:'是'},{label:'爆炸抗性',value:'1.5'}],detail:`• 只有矿车（包括漏斗矿车、TNT 矿车、运输矿车）能触发。• 矿车离开后立即停止输出。• 放在坡道上矿车上下坡也能触发。• 比较器联用可读取漏斗矿车内部物品数量。`,use:[{step:'STEP 1',desc:'合成探测铁轨（6 铁锭 + 1 红石粉 + 1 压力板）。'},{step:'STEP 2',desc:'放在铁轨线路上。'},{step:'STEP 3',desc:'矿车经过时输出信号，离开后停止。'}],uses:[{title:'铁路自动门',desc:'矿车接近开门，通过后关门。'},{title:'停靠站',desc:'矿车到站自动停车。'},{title:'矿车检测',desc:'检测线路上是否有矿车。'}]},
+activator_rail:{name:'激活铁轨',en:'Activator Rail',cat:'容器与生产',catIcon:'🚂',summary:'接信号时激活矿车：TNT矿车爆炸、漏斗矿车停止/恢复吸取、命令矿车执行命令、普通矿车轻微弹跳。',image:'activator_rail_2d.png',meta:[{label:'激活效果',value:'TNT爆炸/漏斗停止/命令执行'},{label:'红石触发',value:'持续信号'},{label:'可推动',value:'是'},{label:'爆炸抗性',value:'1.5'}],detail:`效果：TNT 矿车直接点燃引爆；漏斗矿车切换吸取状态；命令矿车执行一次指令；普通/运输矿车轻微弹跳（无实际作用）。`,use:[{step:'STEP 1',desc:'合成激活铁轨（6 铁锭 + 2 木棍 + 1 红石火把）。'},{step:'STEP 2',desc:'放在铁轨线路上，接红石信号。'},{step:'STEP 3',desc:'矿车经过时被激活对应效果。'}],uses:[{title:'TNT 矿车引爆',desc:'TNT 矿车陷阱。'},{title:'漏斗矿车控制',desc:'远程开关漏斗矿车吸取。'},{title:'命令矿车',desc:'铁路沿线执行命令。'}]},
+powered_rail:{name:'动力铁轨',en:'Powered Rail',cat:'容器与生产',catIcon:'🚂',summary:'接信号时加速矿车：信号越强加速越大（15级到最大8m/s）。无信号时减速。有信号上坡自动托一把。',image:'powered_rail_2d.png',meta:[{label:'效果',value:'加速/减速矿车'},{label:'红石信号',value:'1-15 级'},{label:'下坡',value:'自动减速'},{label:'爆炸抗性',value:'1.5'}],detail:`规则：有信号加速到最大 8 m/s；无信号自动减速直到停下；即使有信号爬坡矿车也会被阻挡，动力铁轨会"托一把"让它上坡。合成 6 金锭 + 1 红石粉 + 1 木棍。`,use:[{step:'STEP 1',desc:'合成动力铁轨（6 金锭 + 1 红石粉 + 1 木棍）。'},{step:'STEP 2',desc:'放在铁路线路上。'},{step:'STEP 3',desc:'接红石信号加速；无信号减速。'}],uses:[{title:'高速铁路',desc:'间隔放置维持矿车高速。'},{title:'自动返回',desc:'无信号让矿车自动停下。'},{title:'坡路辅助',desc:'矿车爬坡托一把。'}]},
+furnace:{name:'熔炉',en:'Furnace',cat:'容器与生产',catIcon:'🔥',summary:'基础冶炼容器，有燃料/原料/成品三槽。比较器可读取成品槽数量。漏斗自动上下料。',image:'furnace_3d.png',meta:[{label:'槽位',value:'燃料 + 原料 + 成品'},{label:'比较器读取',value:'可'},{label:'自动加料',value:'漏斗'},{label:'爆炸抗性',value:'3.5'}],detail:`合成：8 圆石。漏斗自动上料/下料：上方漏斗给原料，上方漏斗给燃料，下方漏斗导出成品。比较器读成品槽状态自动停止（成品满自动关漏斗）。`,use:[{step:'STEP 1',desc:'合成熔炉（8 圆石）。'},{step:'STEP 2',desc:'原料槽放铁矿石/沙子等。'},{step:'STEP 3',desc:'燃料槽放燃料（煤、木头、岩浆桶）。'},{step:'STEP 4',desc:'比较器读取状态，漏斗自动加料。'}],uses:[{title:'自动冶炼机',desc:'漏斗+熔炉+比较器自动循环。'},{title:'农场生电',desc:'熔炉燃烧时检测进度做农场控制。'},{title:'物品分类',desc:'熔炉自动分拣需冶炼物品。'}]},
+blast_furnace:{name:'高炉',en:'Blast Furnace',cat:'容器与生产',catIcon:'🔥',summary:'金属+食物的加速冶炼器——2倍速度，燃料消耗也2倍。不能冶炼沙子等非金属。',image:'blast_furnace_3d.png',meta:[{label:'加速倍数',value:'2× 速度'},{label:'可冶炼',value:'金属 + 食物'},{label:'红石交互',value:'同熔炉'},{label:'爆炸抗性',value:'3.5'}],detail:`合成：5 铁锭 + 1 熔炉 + 3 平滑石头。冶炼速度 2 倍，燃料消耗也 2 倍。只能冶炼金属类（铁、金、链等）和食物类（生牛肉、生猪肉等）。`,use:[{step:'STEP 1',desc:'合成高炉。'},{step:'STEP 2',desc:'只能放入金属或食物类原料。'},{step:'STEP 3',desc:'冶炼速度 2 倍快。'}],uses:[{title:'高效冶炼',desc:'大量铁/金生产首选。'},{title:'自动金属农场',desc:'矿物自动进入高炉冶炼。'}]},
+smoker:{name:'烟熏炉',en:'Smoker',cat:'容器与生产',catIcon:'🔥',summary:'食物加速烹饪器——只能烹饪食物但速度2倍。和高炉对应：高炉金属+烟熏炉食物。',image:'smoker_3d.png',meta:[{label:'加速倍数',value:'2× 速度'},{label:'可烹饪',value:'仅食物'},{label:'红石交互',value:'同熔炉'},{label:'爆炸抗性',value:'3.5'}],detail:`合成：4 原木 + 1 熔炉 + 2 原木台阶。只能烹饪食物类物品（生牛肉、生猪肉、生鸡、生鳕鱼、生鲑鱼、甜浆果、海带等）。烹饪速度 2 倍快。`,use:[{step:'STEP 1',desc:'合成烟熏炉。'},{step:'STEP 2',desc:'放入食物类原料。'},{step:'STEP 3',desc:'烹饪速度 2 倍快。'}],uses:[{title:'自动食物农场',desc:'牛/羊/猪农场自动烹饪。'},{title:'生电辅助',desc:'村民食物自动生产。'}]},
+brewing_stand:{name:'酿造台',en:'Brewing Stand',cat:'容器与生产',catIcon:'🧪',summary:'酿造药水核心——烈焰粉燃料，水瓶基础，各种材料做效果。比较器读酿造进度。',image:'brewing_stand_3d.png',meta:[{label:'燃料',value:'烈焰粉'},{label:'槽位',value:'材料 + 3 瓶'},{label:'红石读取',value:'可'},{label:'爆炸抗性',value:'0'}],detail:`合成：3 圆石 + 1 烈焰棒。比较器读取酿造进度（0=空，1-9=酿造中，10-15=有药水）。烈焰粉 1 份 = 4 次酿造，可漏斗补充。`,use:[{step:'STEP 1',desc:'合成酿造台（3 圆石 + 1 烈焰棒）。'},{step:'STEP 2',desc:'底部放烈焰粉做燃料。'},{step:'STEP 3',desc:'顶部放材料，下方三格放水瓶。'},{step:'STEP 4',desc:'漏斗+比较器做自动酿造机。'}],uses:[{title:'自动酿造机',desc:'漏斗+比较器+酿造台循环。'},{title:'药水分类',desc:'酿造完成自动分类到不同箱。'}]},
+campfire:{name:'营火',en:'Campfire',cat:'容器与生产',catIcon:'🔥',summary:'装饰+慢速烹饪——上方放生肉慢慢烧熟。雨/水浇熄后可打火石重新点燃。伤害玩家/生物。',image:'campfire_3d.png',meta:[{label:'烹饪',value:'上方食物自动烹饪'},{label:'照明',value:'15'},{label:'熄灭',value:'水 / 雨'},{label:'爆炸抗性',value:'2'}],detail:`合成：3 原木 + 3 木棍 + 1 煤炭。烹饪速度比熔炉慢很多。被雨或水浇熄后变"熄灭的营火"，可打火石重新点燃。活塞不能推动。`,use:[{step:'STEP 1',desc:'合成营火。'},{step:'STEP 2',desc:'点燃后在上方 1 格放食物即可自动烹饪。'},{step:'STEP 3',desc:'作为装饰/照明/信号源。'}],uses:[{title:'简易食物生产',desc:'不需要燃料的慢速烹饪。'},{title:'装饰',desc:'营地、建筑氛围。'},{title:'信号',desc:'烟雾柱做地标。'}]},
+};
+
+/* ========= 铁轨用 2D 图 ========= */
+for (const k in RAIL_2D) {
+  if (DB[k]) DB[k].image = RAIL_2D[k];
+}
+
+/* ========= 渲染 ========= */
+var _rawId = new URLSearchParams(location.search).get('id') || '';
+// 将铁轨 _2d 搜索 id 重定向
+var id = _rawId.replace('_2d', '');
+var _force2d = _rawId.endsWith('_2d');
+
+const main = document.getElementById('mainContent');
+const crumb = document.getElementById('crumbName');
+
+if (!DB[id]) {
+  main.innerHTML = `<div class="not-found"><h2>😵 找不到这个元件</h2><p>该元件数据还未添加</p><a class="nav-btn back" href="components.html">返回元件列表</a></div>`;
+} else {
+  const d = DB[id];
+  if (_force2d) d.image = _rawId + '.png';
+  document.title = d.name + ' · 红石科技';
+  crumb.textContent = d.name;
+  main.innerHTML = `
+    <section class="top-card">
+      <div class="img-box">
+        <img src="images/learn/${d.image}" alt="${d.name}" onerror="this.style.opacity='0.3'">
+      </div>
+      <div class="info">
+        <span class="cat-tag">${d.catIcon} ${d.cat}</span>
+        <h1>${d.name}</h1>
+        <div class="en-name">${d.en}</div>
+        <div class="summary">${d.summary}</div>
+        <div class="meta-row">
+          ${d.meta.map(m => `<div class="meta-item"><div class="label">${m.label}</div><div class="value">${m.value}</div></div>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <h2><span class="icon">📖</span>详细介绍</h2>
+      ${d.detail.split('•').filter(s=>s.trim()).map(s=>`<p>• ${s.trim()}</p>`).join('')}
+    </section>
+    <section class="section">
+      <h2><span class="icon">🛠</span>使用方式</h2>
+      <div class="use-grid">
+        ${d.use.map((u,i)=>`
+          <div class="use-item"><div class="step">${u.step}</div><div class="desc">${u.desc}</div></div>
+        `).join('')}
+      </div>
+    </section>
+    <section class="section">
+      <h2><span class="icon">🎯</span>实际用途</h2>
+      <div class="use-cases">
+        ${d.uses.map(u=>`
+          <div class="use-case">
+            <div class="use-case-body">
+              <div class="case-title">${u.title}</div>
+              <div class="case-desc">${u.desc}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+    <div class="nav-btns">
+      <a class="nav-btn back" href="components.html">← 返回列表</a>
+    </div>
+  `;
+}
+
+  /* ========= 导航栏 active 高亮 ========= */
+  (function(){
+    var href = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      if(a.getAttribute('href') === href) a.classList.add('active');
+    });
+  })();
+
+</script>
+</body>
+</html>

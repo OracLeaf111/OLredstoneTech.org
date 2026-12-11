@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红石科技 · Redstone Tech</title>
+<style>
+/* ========== 主题变量 ========== */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f7f7;
+  --card-bg: #ffffff;
+  --text: #1a1a1a;
+  --text-soft: #444444;
+  --accent: #d43c3c;
+  --accent-hover: #b82e2e;
+  --nav-bg: #ffffff;
+  --border: #e5e5e5;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+[data-theme="dark"] {
+  --bg: #111111;
+  --bg-soft: #1a1a1a;
+  --card-bg: #1c1c1c;
+  --text: #f0f0f0;
+  --text-soft: #bbbbbb;
+  --accent: #e84545;
+  --accent-hover: #c73636;
+  --nav-bg: #0d0d0d;
+  --border: #2a2a2a;
+  --shadow: 0 4px 20px rgba(232,69,69,0.15);
+}
+
+/* ========== 基础重置 ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-hover); }
+
+/* ========== 导航栏 ========== */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(8px);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+.nav-left { display: flex; align-items: center; gap: 32px; }
+.nav-logo {
+  width: 42px; height: 42px; border-radius: 50%;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  image-rendering: pixelated;
+}
+.nav-logo img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.nav-logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 18px rgba(212,60,60,0.45);
+}
+.nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--text); font-size: 15px; font-weight: 500;
+  position: relative; padding: 4px 0;
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 2px; background: var(--accent);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+.nav-placeholder { color: var(--border); cursor: not-allowed; }
+.nav-placeholder:hover { color: var(--border); }
+
+/* 登录按钮 / 用户区 */
+.nav-auth { display: flex; align-items: center; gap: 12px; margin-left: 20px; }
+.btn-login {
+  padding: 8px 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13.5px; font-weight: 600;
+  border-radius: 6px;
+  transition: background 0.2s ease, transform 0.2s ease;
+  border: none; cursor: pointer;
+}
+.btn-login:hover { background: var(--accent-hover); color: #fff; transform: translateY(-1px); }
+.btn-logout {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn-logout:hover { border-color: var(--accent); color: var(--accent); }
+.nav-user {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+.nav-user .uname { color: var(--accent); font-weight: 600; }
+
+/* ========== 主题切换 ========== */
+.theme-switch {
+  display: flex; align-items: center; gap: 10px;
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.theme-label { font-size: 13px; color: var(--text-soft); }
+.switch {
+  position: relative; width: 50px; height: 26px;
+  background: var(--border); border-radius: 30px;
+  cursor: pointer; transition: background 0.3s ease;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.switch.active { background: var(--accent); }
+.switch.active::after { transform: translateX(24px); }
+
+/* ========== 主内容 ========== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+.hero {
+  padding: 80px 0 60px;
+  text-align: center;
+}
+.hero-tag {
+  display: inline-block; padding: 6px 16px; border-radius: 20px;
+  background: var(--bg-soft); color: var(--accent);
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+.hero h1 {
+  font-size: 48px; font-weight: 900;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.hero h1 .hl { color: var(--accent); }
+.hero p {
+  font-size: 17px; color: var(--text-soft);
+  max-width: 640px; margin: 0 auto;
+}
+
+/* ========== 内容板块 ========== */
+.section { padding: 40px 0; }
+.section-title {
+  font-size: 26px; font-weight: 800;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title::before {
+  content: ""; width: 6px; height: 26px;
+  background: var(--accent); border-radius: 3px;
+}
+.section-desc {
+  color: var(--text-soft); margin-bottom: 32px;
+  font-size: 15px;
+}
+
+/* ========== 卡片网格 ========== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent); opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.card:hover::before { opacity: 1; }
+.card-num {
+  width: 44px; height: 44px;
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-size: 16px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.3s ease;
+}
+.card:hover .card-num { border-color: var(--accent); }
+.card h3 { font-size: 17px; margin-bottom: 8px; font-weight: 700; }
+.card p { font-size: 14px; color: var(--text-soft); line-height: 1.65; }
+
+/* ========== 两栏介绍 ========== */
+.intro-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px;
+}
+.intro-grid .intro-item {
+  padding: 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--card-bg);
+  border-radius: 0 8px 8px 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.intro-grid .intro-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow);
+}
+.intro-grid h3 { font-size: 16px; margin-bottom: 8px; color: var(--accent); font-weight: 700; }
+.intro-grid p { font-size: 14px; color: var(--text-soft); line-height: 1.7; }
+
+/* ========== 时间线 ========== */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ""; position: absolute; left: 8px; top: 0; bottom: 0;
+  width: 2px; background: var(--border);
+}
+.timeline-item {
+  position: relative; margin-bottom: 26px; cursor: pointer;
+  padding: 14px 20px 14px 36px; border-radius: 10px;
+  border: 1px solid transparent;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+  text-decoration: none; display: block; color: inherit;
+}
+.timeline-item:hover {
+  border-color: var(--accent);
+  background: var(--card-bg);
+  transform: translateX(4px);
+}
+.timeline-item::before {
+  content: ""; position: absolute; left: 12px; top: 22px;
+  width: 12px; height: 12px;
+  background: var(--card-bg);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg);
+  transition: transform 0.25s ease;
+}
+.timeline-item:hover::before { transform: scale(1.2); }
+.timeline-item h4 { font-size: 15px; margin-bottom: 4px; transition: color 0.2s ease; }
+.timeline-item:hover h4 { color: var(--accent); }
+.timeline-item span { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 1px; }
+.timeline-item p { font-size: 14px; color: var(--text-soft); margin-top: 4px; }
+.timeline-item .go {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 18px; color: var(--border); font-weight: 300;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+.timeline-item:hover .go { color: var(--accent); transform: translateY(-50%) translateX(4px); }
+
+/* ========== 页脚 ========== */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 40px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.footer .cr { color: var(--accent); font-weight: 600; }
+.footer-left { flex-shrink: 0; }
+.footer-center { text-align: center; flex: 1; }
+
+/* "这是什么？" 按钮 */
+.wth-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-soft);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.wth-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(212,60,60,0.06);
+}
+
+/* 弹窗 */
+.wth-modal-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.7);
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+  animation: wthFade 0.2s ease;
+}
+.wth-modal-overlay.show { display: flex; }
+@keyframes wthFade { from { opacity: 0; } to { opacity: 1; } }
+.wth-modal {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px 32px 28px;
+  max-width: 420px; width: calc(100% - 40px);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  animation: wthPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes wthPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.wth-modal-icon { font-size: 44px; margin-bottom: 10px; }
+.wth-modal-title { font-size: 19px; font-weight: 800; margin-bottom: 14px; }
+.wth-modal-desc {
+  font-size: 14px; color: var(--text-soft);
+  line-height: 1.9; margin-bottom: 24px;
+}
+.wth-modal-desc b { color: var(--accent); font-weight: 700; }
+.wth-modal-btns { display: flex; gap: 10px; justify-content: center; }
+.wth-modal-btn {
+  padding: 10px 20px;
+  font-size: 14px; font-weight: 700;
+  border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.wth-modal-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.wth-highlight {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.wth-highlight:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-left { gap: 16px; }
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 14px; }
+  .theme-label { display: none; }
+  .container { padding: 0 20px; }
+  .hero { padding: 48px 0 32px; }
+  .hero h1 { font-size: 34px; }
+  .intro-grid { grid-template-columns: 1fr; padding: 20px; }
+  .nav-auth { margin-left: 0; }
+  .btn-login { padding: 7px 14px; font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 导航栏 ========== -->
+<nav class="nav">
+  <div class="nav-left">
+    <a href="https://space.bilibili.com/3706935746496808/upload/video"
+       target="_blank" class="nav-logo" title="前往 B 站主页">
+      <img src="images/logo.png" alt="Logo">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="components.html">红石元件</a></li>
+      <li><a href="tips.html">进阶必看</a></li>
+      <li><a href="about.html">关于创作者</a></li>
+    </ul>
+  </div>
+
+  <div style="display:flex;align-items:center;">
+    <!-- 登录区（动态渲染） -->
+    <div class="nav-auth" id="navAuth"></div>
+    <!-- 主题切换 -->
+    <div class="theme-switch">
+      <span class="theme-label" id="themeLabel">红白</span>
+      <div class="switch" id="themeSwitch" title="切换红黑主题"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== 主内容 ========== -->
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <span class="hero-tag">MINECRAFT · REDSTONE</span>
+    <h1>让<span class="hl">红石</span>点亮你的世界</h1>
+    <p>从最基础的火把与中继器，到复杂的矢量珍珠炮、全自动农场与计算机——红石科技是 Minecraft 中最硬核、最迷人的创造玩法。</p>
+  </section>
+
+  <!-- 什么是红石 -->
+  <section class="section">
+    <h2 class="section-title">什么是红石</h2>
+    <p class="section-desc">红石（Redstone）是 Minecraft 中模拟"电"的机制，它让方块之间可以传递信号、执行逻辑，进而构建出无限可能的机械与电路。</p>
+    <div class="intro-grid">
+      <div class="intro-item">
+        <h3>信号源</h3>
+        <p>红石火把、按钮、拉杆、压力板、阳光传感器、侦测器……任何能产生信号的元件都是电路的起点。</p>
+      </div>
+      <div class="intro-item">
+        <h3>处理器</h3>
+        <p>比较器、中继器、各种逻辑门（与、或、非、异或）让信号可以被判断、延迟、叠加与运算。</p>
+      </div>
+      <div class="intro-item">
+        <h3>存储器</h3>
+        <p>锁存器、触发器、RAM 与硬盘——红石电路不仅能运算，还能"记住"状态，构成真正的存储系统。</p>
+      </div>
+      <div class="intro-item">
+        <h3>执行器</h3>
+        <p>活塞、粘性活塞、发射器、投掷器、音符盒、TNT——把电信号变成实际的机械动作。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心技术方向 -->
+  <section class="section">
+    <h2 class="section-title">核心技术方向</h2>
+    <p class="section-desc">红石的世界没有终点。以下是当前主流的前沿方向：</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>生电 / 农场</h3>
+        <p>全自动刷怪塔、树场、甘蔗机、村民交易所——让资源自己流入口袋，生存模式的终极追求。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>TNT 复制与阵列</h3>
+        <p>利用沙砾/沙子坠落或 BUD 特性批量复制 TNT，构建高密度爆炸阵列，是珍珠炮、轰炸机等重型机器的基础。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>珍珠炮</h3>
+        <p>用 TNT 爆炸冲量加速末影珍珠，实现数千乃至上万公里的超远距离传送。分为强加载、弱加载与空爆等路线。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h3>红石计算机</h3>
+        <p>从简单的计算器到真正的 CPU，在 Minecraft 里用逻辑门、寄存器与时钟搭建一台可以运行程序的计算机。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">05</div>
+        <h3>飞行器与 Buda 机械</h3>
+        <p>用粘性活塞 + 观察者制造的自驱动结构，让机器"飞"起来，是现代工程化的重要基石。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">06</div>
+        <h3>分类机与管道</h3>
+        <p>漏斗、物品比较器、红石管道网络——让海量物品自动分类、搬运、存储，大型基地的神经系统。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 学习路线 -->
+  <section class="section">
+    <h2 class="section-title">推荐学习路线</h2>
+    <p class="section-desc">循序渐进，不要一开始就盯着珍珠炮。先把地基打牢：</p>
+    <div class="timeline">
+      <a href="learn-01.html" class="timeline-item">
+        <span>阶段 · 01</span>
+        <h4>基础元件与信号</h4>
+        <p>认识红石粉、火把、拉杆、按钮、压力板；理解信号强度（0-15）、单向传导、延迟与衰减。</p>
+        <span class="go">›</span>
+      </a>
+      <a href="learn-02.html" class="timeline-item">
+        <span>阶段 · 02</span>
+        <h4>逻辑门与组合电路</h4>
+        <p>AND、OR、NOT、XOR、NAND——用基础门组合出多路选择、编码器、译码器、加法器。</p>
+        <span class="go">›</span>
+      </a>
+      <a href="learn-03.html" class="timeline-item">
+        <span>阶段 · 03</span>
+        <h4>时序与存储</h4>
+        <p>时钟、计数器、寄存器、锁存器（RS / D / T）——让电路有"时间感"并能记住状态。</p>
+        <span class="go">›</span>
+      </a>
+      <a href="learn-04.html" class="timeline-item">
+        <span>阶段 · 04</span>
+        <h4>实体与碰撞</h4>
+        <p>漏斗、比较器、投掷器、发射器；理解物品流、实体 tick、区块加载等级与 BUD 更新。</p>
+        <span class="go">›</span>
+      </a>
+      <a href="learn-05.html" class="timeline-item">
+        <span>阶段 · 05</span>
+        <h4>模块化与工程化</h4>
+        <p>把电路拆成可复用的模块，学会布线、降噪、时钟同步、加载线设计——这是从"玩具"到"工程"的质变。</p>
+        <span class="go">›</span>
+      </a>
+      <a href="learn-06.html" class="timeline-item">
+        <span>阶段 · 06</span>
+        <h4>高级方向自选</h4>
+        <p>生电农场 / TNT 复制 / 珍珠炮 / 红石计算机 / 飞行器——挑一个方向深耕，社区资料最集中。</p>
+        <span class="go">›</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <div class="footer-left">
+    <button class="wth-btn" id="wthBtn">这是什么？</button>
+  </div>
+  <div class="footer-center">
+    <p>© 2026 <span class="cr">OracLeaf</span> · 本站为爱发电，免费使用</p>
+    <p style="margin-top:4px;font-size:12px;">Minecraft 红石科技爱好者社区 · Redstone Tech</p>
+  </div>
+</footer>
+
+<!-- ========== 假警告弹窗 ========== -->
+<div class="wth-modal-overlay" id="wthOverlay">
+  <div class="wth-modal">
+    <div class="wth-modal-icon">⚠️</div>
+    <h3 class="wth-modal-title">您真的要继续访问吗？</h3>
+    <p class="wth-modal-desc">
+      内容包含：<b>血腥</b>、<b>色情</b>、<b>暴力</b>、<b>反人类</b>、<b>诈骗</b>
+    </p>
+    <div class="wth-modal-btns">
+      <button class="wth-modal-btn">继续</button>
+      <button class="wth-modal-btn">继续</button>
+      <button class="wth-modal-btn wth-highlight">继续</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 公共脚本 ========== -->
+<script>
+  /* 主题切换（所有页面共用） */
+  const switchBtn = document.getElementById('themeSwitch');
+  const label = document.getElementById('themeLabel');
+  const THEME_KEY = 'oracleaf-redstone-theme';
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    switchBtn.classList.toggle('active', isDark);
+    if (label) label.textContent = isDark ? '红黑' : '红白';
+    localStorage.setItem(THEME_KEY, theme);
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+  switchBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  /* 登录状态渲染（所有页面共用） */
+  const AUTH_KEY = 'oracleaf-auth';
+  function renderAuth() {
+    const box = document.getElementById('navAuth');
+    if (!box) return;
+    const user = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    if (user) {
+      box.innerHTML = '<span class="nav-user">你好, <span class="uname">' + user.username + '</span></span>' +
+                     '<button class="btn-logout" onclick="logout()">退出</button>';
+    } else {
+      box.innerHTML = '<a href="login.html" class="btn-login">登录 / 注册</a>';
+    }
+  }
+  function logout() {
+    localStorage.removeItem(AUTH_KEY);
+    location.reload();
+  }
+  renderAuth();
+
+  /* ========= "这是什么？" 弹窗 ========= */
+  const WTH_URL = 'https://www.bilibili.com/video/BV17XMf6nE1v/?spm_id_from=333.337.search-card.all.click&vd_source=20d4a0bf55751dac7aedaad001cb3951';
+  const wthBtn = document.getElementById('wthBtn');
+  const wthOverlay = document.getElementById('wthOverlay');
+  if (wthBtn && wthOverlay) {
+    wthBtn.addEventListener('click', () => wthOverlay.classList.add('show'));
+    wthOverlay.addEventListener('click', (e) => {
+      if (e.target === wthOverlay) wthOverlay.classList.remove('show');
+    });
+    wthOverlay.querySelectorAll('.wth-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.open(WTH_URL, '_blank');
+        wthOverlay.classList.remove('show');
+      });
+    });
+  }
+
+  /* ========= 导航栏 active 高亮 ========= */
+  (function(){
+    var href = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      if(a.getAttribute('href') === href) a.classList.add('active');
+    });
+  })();
+
+</script>
+</body>
+</html>

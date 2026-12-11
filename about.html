@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于创作者 · OracLeaf</title>
+<style>
+/* ========== 主题变量（与主页保持一致） ========== */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f7f7;
+  --card-bg: #ffffff;
+  --text: #1a1a1a;
+  --text-soft: #444444;
+  --accent: #d43c3c;
+  --accent-hover: #b82e2e;
+  --nav-bg: #ffffff;
+  --border: #e5e5e5;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+[data-theme="dark"] {
+  --bg: #111111;
+  --bg-soft: #1a1a1a;
+  --card-bg: #1c1c1c;
+  --text: #f0f0f0;
+  --text-soft: #bbbbbb;
+  --accent: #e84545;
+  --accent-hover: #c73636;
+  --nav-bg: #0d0d0d;
+  --border: #2a2a2a;
+  --shadow: 0 4px 20px rgba(232,69,69,0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-hover); }
+
+/* ========== 导航栏 ========== */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(8px);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+.nav-left { display: flex; align-items: center; gap: 32px; }
+.nav-logo {
+  width: 42px; height: 42px; border-radius: 50%;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  image-rendering: pixelated;
+}
+.nav-logo img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.nav-logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 18px rgba(212,60,60,0.45);
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: var(--text); font-size: 15px; font-weight: 500;
+  position: relative; padding: 4px 0;
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 2px; background: var(--accent);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+
+.nav-auth { display: flex; align-items: center; gap: 12px; margin-left: 20px; }
+.btn-login {
+  padding: 8px 20px; background: var(--accent); color: #fff;
+  font-size: 13.5px; font-weight: 600; border-radius: 6px;
+  transition: background 0.2s ease, transform 0.2s ease;
+  border: none; cursor: pointer;
+}
+.btn-login:hover { background: var(--accent-hover); color: #fff; transform: translateY(-1px); }
+.btn-logout {
+  padding: 6px 14px; background: transparent; color: var(--text-soft);
+  font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn-logout:hover { border-color: var(--accent); color: var(--accent); }
+.nav-user { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-soft); }
+.nav-user .uname { color: var(--accent); font-weight: 600; }
+
+/* ========== 主题切换 ========== */
+.theme-switch {
+  display: flex; align-items: center; gap: 10px;
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.theme-label { font-size: 13px; color: var(--text-soft); }
+.switch {
+  position: relative; width: 50px; height: 26px;
+  background: var(--border); border-radius: 30px;
+  cursor: pointer; transition: background 0.3s ease;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.switch.active { background: var(--accent); }
+.switch.active::after { transform: translateX(24px); }
+
+/* ========== 主容器 ========== */
+.container { max-width: 760px; margin: 0 auto; padding: 0 40px; }
+
+/* ========== 个人卡片 ========== */
+.profile {
+  padding: 72px 0 48px;
+  text-align: center;
+}
+.avatar {
+  width: 110px; height: 110px; border-radius: 50%;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 30px rgba(212,60,60,0.3);
+  border: 4px solid var(--card-bg);
+  image-rendering: pixelated;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.profile h1 {
+  font-size: 34px; font-weight: 900; letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+.profile h1 .hl { color: var(--accent); }
+.profile .tagline {
+  color: var(--text-soft); font-size: 15px;
+  margin-bottom: 4px;
+}
+.profile .sub {
+  color: var(--accent); font-size: 14px; font-weight: 600;
+}
+
+/* ========== 信息卡 ========== */
+.info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 36px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.info-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.info-card h2 {
+  font-size: 18px; font-weight: 800;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.info-card h2::before {
+  content: ""; width: 5px; height: 18px;
+  background: var(--accent); border-radius: 3px;
+}
+.info-card p {
+  font-size: 15px; color: var(--text-soft);
+  margin-bottom: 10px;
+}
+.info-card p:last-child { margin-bottom: 0; }
+.info-card .price-tag {
+  display: inline-block; margin-top: 12px;
+  padding: 4px 14px; border-radius: 20px;
+  background: var(--bg-soft); color: var(--accent);
+  font-size: 13px; font-weight: 700;
+  border: 1px solid var(--border);
+}
+
+/* ========== 联系方式卡 ========== */
+.contact-list { list-style: none; }
+.contact-list li {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+  display: flex; align-items: center; gap: 14px;
+}
+.contact-list li:last-child { border-bottom: none; }
+.contact-list .label {
+  font-size: 13px; font-weight: 600;
+  color: var(--accent);
+  min-width: 72px;
+}
+.contact-list .value {
+  font-size: 14px; color: var(--text-soft);
+}
+.contact-list a.value:hover { color: var(--accent); }
+
+/* ========== 页脚 ========== */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 40px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-top: 48px;
+}
+.footer .cr { color: var(--accent); font-weight: 600; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 14px; }
+  .theme-label { display: none; }
+  .container { padding: 0 20px; }
+  .profile { padding: 48px 0 32px; }
+  .profile h1 { font-size: 28px; }
+  .info-card { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 导航栏 ========== -->
+<nav class="nav">
+  <div class="nav-left">
+    <a href="https://space.bilibili.com/3706935746496808/upload/video"
+       target="_blank" class="nav-logo" title="前往 B 站主页">
+      <img src="images/logo.png" alt="Logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="components.html">红石元件</a></li>
+      <li><a href="tips.html">进阶必看</a></li>
+      <li><a href="about.html">关于创作者</a></li>
+    </ul>
+  </div>
+  <div style="display:flex;align-items:center;">
+    <div class="nav-auth" id="navAuth"></div>
+    <div class="theme-switch">
+      <span class="theme-label" id="themeLabel">红白</span>
+      <div class="switch" id="themeSwitch" title="切换红黑主题"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== 主内容 ========== -->
+<div class="container">
+
+  <!-- 个人 Hero -->
+  <section class="profile">
+    <div class="avatar"><img src="images/logo.png" alt="OracLeaf"></div>
+    <h1>你好，我是 <span class="hl">OracLeaf</span></h1>
+    <p class="tagline">一名独立创作者 · 初中生 · Minecraft 红石爱好者</p>
+    <p class="sub">热爱分享，也愿意被你打扰 ✉️</p>
+  </section>
+
+  <!-- 关于我 -->
+  <div class="info-card">
+    <h2>关于我</h2>
+    <p>我是 <strong>OracLeaf</strong>，一名在红石科技坑里快乐翻滚的独立创作者。</p>
+    <p>目前还是一名初中生，学业之余最大的爱好就是泡在 Minecraft 里鼓捣电路、复刻那些看着离谱的大机器，然后把学到的东西整理出来分享给同样热爱红石的朋友们。</p>
+    <p>这个网站就是我为爱发电的产物——没有商业目的，没有付费墙，所有内容对所有人免费开放。</p>
+    <span class="price-tag">🚫 完全免费 · 纯纯爱发电</span>
+  </div>
+
+  <!-- Bug 反馈 -->
+  <div class="info-card">
+    <h2>Bug / 建议 / 来信</h2>
+    <p>网站还在成长中，肯定还有不少没注意到的小问题、奇怪的样式、或者逻辑漏洞。</p>
+    <p>如果你在浏览时发现了任何 <strong>bug</strong>，或者有改进建议、想聊红石、甚至只是想打个招呼——</p>
+    <p><strong>欢迎通过创作者私信或评论区联系我！</strong></p>
+    <p>每一条来信我都会认真看，真的。</p>
+  </div>
+
+  <!-- 联系方式 -->
+  <div class="info-card">
+    <h2>联系我</h2>
+    <ul class="contact-list">
+      <li>
+        <span class="label">📺 B 站</span>
+        <a href="https://space.bilibili.com/3706935746496808/upload/video"
+           target="_blank" class="value">OracLeaf 的 B 站空间</a>
+      </li>
+      <li>
+        <span class="label">💬 私信</span>
+        <span class="value">B 站站内私信（推荐）</span>
+      </li>
+      <li>
+        <span class="label">📝 评论</span>
+        <span class="value">任何一条视频 / 动态下方留言</span>
+      </li>
+      <li>
+        <span class="label">🔗 本站</span>
+        <span class="value">右上角 Logo 跳转 B 站</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 致谢 -->
+  <div class="info-card" style="text-align:center;">
+    <p style="font-size:13px;color:var(--text-soft);">
+      感谢每一个点进来的你<br>
+      <span style="color:var(--accent);font-weight:600;">你的每一次来信，都是我继续做下去的动力。</span>
+    </p>
+  </div>
+
+</div>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <p>© 2026 <span class="cr">OracLeaf</span> · 本站为爱发电，免费使用</p>
+  <p style="margin-top:4px;font-size:12px;">Made with ❤️ in Minecraft Redstone</p>
+</footer>
+
+<!-- ========== 公共脚本 ========== -->
+<script>
+  const switchBtn = document.getElementById('themeSwitch');
+  const label = document.getElementById('themeLabel');
+  const THEME_KEY = 'oracleaf-redstone-theme';
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    switchBtn.classList.toggle('active', theme === 'dark');
+    if (label) label.textContent = theme === 'dark' ? '红黑' : '红白';
+    localStorage.setItem(THEME_KEY, theme);
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+  switchBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  const AUTH_KEY = 'oracleaf-auth';
+  function renderAuth() {
+    const box = document.getElementById('navAuth'); if (!box) return;
+    const user = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    if (user) {
+      box.innerHTML = '<span class="nav-user">你好, <span class="uname">' + user.username + '</span></span>' +
+                     '<button class="btn-logout" onclick="logout()">退出</button>';
+    } else {
+      box.innerHTML = '<a href="login.html" class="btn-login">登录 / 注册</a>';
+    }
+  }
+  function logout() { localStorage.removeItem(AUTH_KEY); location.reload(); }
+  renderAuth();
+  /* ========= 导航栏 active 高亮 ========= */
+  (function(){
+    var href = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      if(a.getAttribute('href') === href) a.classList.add('active');
+    });
+  })();
+
+</script>
+</body>
+</html>

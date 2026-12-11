@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 / 注册 · 红石科技</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f7f7f7; --card-bg: #ffffff;
+  --text: #1a1a1a; --text-soft: #444444;
+  --accent: #d43c3c; --accent-hover: #b82e2e;
+  --nav-bg: #ffffff; --border: #e5e5e5;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+[data-theme="dark"] {
+  --bg: #111111; --bg-soft: #1a1a1a; --card-bg: #1c1c1c;
+  --text: #f0f0f0; --text-soft: #bbbbbb;
+  --accent: #e84545; --accent-hover: #c73636;
+  --nav-bg: #0d0d0d; --border: #2a2a2a;
+  --shadow: 0 4px 20px rgba(232,69,69,0.15);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+  min-height: 100vh; display: flex; flex-direction: column;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-hover); }
+
+/* 导航栏 */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg); border-bottom: 1px solid var(--border);
+  padding: 0 40px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(8px);
+}
+.nav-left { display: flex; align-items: center; gap: 32px; }
+.nav-logo {
+  width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: 2px solid var(--border);
+  transition: transform 0.25s ease; text-decoration: none; image-rendering: pixelated;
+}
+.nav-logo img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.nav-logo:hover { transform: scale(1.1); }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { color: var(--text); font-size: 15px; font-weight: 500; position: relative; padding: 4px 0; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 2px; background: var(--accent); transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+.theme-switch {
+  display: flex; align-items: center; gap: 10px; margin-left: 16px; padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.theme-label { font-size: 13px; color: var(--text-soft); }
+.switch {
+  position: relative; width: 50px; height: 26px;
+  background: var(--border); border-radius: 30px; cursor: pointer;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff; transition: transform 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.switch.active { background: var(--accent); }
+.switch.active::after { transform: translateX(24px); }
+
+/* 表单卡片 */
+.auth-wrap {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.auth-card {
+  width: 100%; max-width: 440px;
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 14px; padding: 40px 36px; box-shadow: var(--shadow);
+}
+.auth-header { text-align: center; margin-bottom: 28px; }
+.auth-header h1 { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+.auth-header p { font-size: 14px; color: var(--text-soft); }
+
+/* Tab 切换 */
+.tabs {
+  display: flex; background: var(--bg-soft);
+  border-radius: 8px; padding: 4px; margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+.tab {
+  flex: 1; padding: 10px 0; text-align: center;
+  font-size: 14px; font-weight: 600;
+  border-radius: 6px; cursor: pointer;
+  color: var(--text-soft);
+  transition: background 0.2s ease, color 0.2s ease;
+  border: none; background: transparent;
+}
+.tab.active {
+  background: var(--card-bg); color: var(--accent);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* 表单 */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--text-soft); margin-bottom: 6px;
+}
+.pwd-wrap { position: relative; }
+.form-group input {
+  width: 100%; padding: 11px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  outline: none;
+}
+.form-group input:focus { border-color: var(--accent); background: var(--card-bg); }
+.form-group input::placeholder { color: #999; }
+.pwd-wrap input { padding-right: 42px; }
+.pwd-toggle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 6px;
+  border: none; background: transparent; cursor: pointer;
+  color: var(--text-soft); font-size: 13px;
+  transition: background 0.2s ease, color 0.2s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.pwd-toggle:hover { background: var(--bg-soft); color: var(--accent); }
+.pwd-toggle svg { width: 18px; height: 18px; stroke: currentColor; }
+
+/* 提示 */
+.form-msg {
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 13px; margin-bottom: 16px;
+  display: none;
+}
+.form-msg.error {
+  display: block; background: rgba(212,60,60,0.1);
+  color: var(--accent); border: 1px solid rgba(212,60,60,0.25);
+}
+.form-msg.success {
+  display: block; background: rgba(46,160,67,0.1);
+  color: #2ea043; border: 1px solid rgba(46,160,67,0.25);
+}
+
+/* 提交按钮 */
+.btn-submit {
+  width: 100%; padding: 12px;
+  background: var(--accent); color: #fff;
+  font-size: 15px; font-weight: 700;
+  border: none; border-radius: 8px; cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  margin-top: 4px;
+}
+.btn-submit:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+/* 底部辅助链接 */
+.form-footer {
+  text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-soft);
+}
+/* 已登录状态 */
+.logged-in { text-align: center; padding: 20px 0; }
+.logged-in .hi { font-size: 15px; color: var(--text-soft); margin-bottom: 16px; }
+.logged-in .hi strong { color: var(--accent); }
+
+
+.footer {
+  text-align: center; font-size: 12px; color: var(--text-soft);
+  padding: 16px; border-top: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: 30px 22px; max-width: 100%; }
+  .auth-header h1 { font-size: 22px; }
+  .nav { padding: 0 20px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 14px; }
+  .theme-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="nav">
+  <div class="nav-left">
+    <a href="index.html" class="nav-logo" title="回到首页">
+      <img src="images/logo.png" alt="Logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="components.html">红石元件</a></li>
+      <li><a href="tips.html">进阶必看</a></li>
+      <li><a href="about.html">关于创作者</a></li>
+    </ul>
+  </div>
+  <div class="theme-switch">
+    <span class="theme-label" id="themeLabel">红白</span>
+    <div class="switch" id="themeSwitch" title="切换红黑主题"></div>
+  </div>
+</nav>
+
+<!-- 表单卡片 -->
+<div class="auth-wrap">
+  <div class="auth-card" id="authCard">
+
+    <div id="formArea">
+      <div class="auth-header">
+        <h1>欢迎回来</h1>
+        <p>登录以保存你的学习进度与偏好设置</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="login">登录</button>
+        <button class="tab" data-tab="register">注册</button>
+      </div>
+
+      <div class="form-msg" id="formMsg"></div>
+
+      <!-- 登录表单 -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label>用户名 / 邮箱</label>
+          <input type="text" name="username" placeholder="请输入用户名" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <div class="pwd-wrap">
+            <input type="password" name="password" id="loginPwd" placeholder="请输入密码" required autocomplete="current-password">
+            <button type="button" class="pwd-toggle" data-target="loginPwd" title="显示/隐藏密码">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">登录</button>
+
+      </form>
+
+      <!-- 注册表单 -->
+      <form id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" name="username" placeholder="3-20 个字符" required minlength="3" maxlength="20">
+        </div>
+        <div class="form-group">
+          <label>邮箱</label>
+          <input type="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <div class="pwd-wrap">
+            <input type="password" name="password" id="regPwd" placeholder="至少 6 位" required minlength="6">
+            <button type="button" class="pwd-toggle" data-target="regPwd" title="显示/隐藏密码">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>确认密码</label>
+          <div class="pwd-wrap">
+            <input type="password" name="confirm" id="regConfirm" placeholder="再次输入密码" required>
+            <button type="button" class="pwd-toggle" data-target="regConfirm" title="显示/隐藏密码">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">创建账号</button>
+        <div class="form-footer">注册即表示同意本站仅为学习用途，不收集任何真实信息</div>
+      </form>
+    </div>
+
+    <!-- 已登录 -->
+    <div id="loggedArea" style="display:none;">
+      <div class="auth-header"><h1>已登录</h1></div>
+      <div class="logged-in">
+        <p class="hi">你好，<strong id="hiUser">—</strong> ！</p>
+        <button class="btn-submit" onclick="goHome()">返回首页</button>
+        <button type="button" class="btn-submit" style="background:var(--border);color:var(--text);margin-top:10px;" onclick="doLogout()">退出登录</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+</div>
+
+<div class="footer">本站账号系统为本地模拟，数据仅保存在你的浏览器 localStorage 中</div>
+
+<script>
+  /* 主题切换 */
+  const switchBtn = document.getElementById('themeSwitch');
+  const label = document.getElementById('themeLabel');
+  const THEME_KEY = 'oracleaf-redstone-theme';
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    switchBtn.classList.toggle('active', theme === 'dark');
+    if (label) label.textContent = theme === 'dark' ? '红黑' : '红白';
+    localStorage.setItem(THEME_KEY, theme);
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+  switchBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  /* ========== 账号逻辑 ========== */
+  const USERS_KEY = 'oracleaf-users';
+  const AUTH_KEY  = 'oracleaf-auth';
+
+  function simpleHash(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) { h = ((h << 5) - h + str.charCodeAt(i)) | 0; }
+    return 'h' + Math.abs(h).toString(36) + '_' + str.length;
+  }
+  function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
+  function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+  function showMsg(id, text, type) {
+    const m = document.getElementById(id);
+    m.textContent = text; m.className = 'form-msg ' + type;
+  }
+  function hideMsg(id) {
+    const m = document.getElementById(id);
+    m.className = 'form-msg'; m.textContent = ''; m.style.display = '';
+  }
+
+  /* ========== 密码显示/隐藏切换 ========== */
+  document.querySelectorAll('.pwd-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+  });
+
+  /* ========== Tab 切换 ========== */
+  const tabs = document.querySelectorAll('.tab');
+  function switchTab(name) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    document.getElementById('loginForm').style.display    = name === 'login' ? '' : 'none';
+    document.getElementById('registerForm').style.display = name === 'register' ? '' : 'none';
+    hideMsg('formMsg');
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
+
+  /* ========== 注册 ========== */
+  document.getElementById('registerForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const username = fd.get('username').trim();
+    const email    = fd.get('email').trim();
+    const password = fd.get('password');
+    const confirm  = fd.get('confirm');
+
+    if (username.length < 3 || username.length > 20) { showMsg('formMsg', '用户名需要 3-20 个字符', 'error'); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { showMsg('formMsg', '邮箱格式不正确', 'error'); return; }
+    if (password.length < 6) { showMsg('formMsg', '密码至少 6 位', 'error'); return; }
+    if (password !== confirm) { showMsg('formMsg', '两次输入的密码不一致', 'error'); return; }
+
+    const users = getUsers();
+    if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+      showMsg('formMsg', '这个用户名已经被注册了', 'error'); return;
+    }
+    if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+      showMsg('formMsg', '这个邮箱已经被注册了', 'error'); return;
+    }
+
+    users.push({
+      username, email,
+      hash: simpleHash(password),
+      raw: password,   // 本地模拟：保留明文用于找回密码
+      createdAt: new Date().toISOString()
+    });
+    saveUsers(users);
+
+    showMsg('formMsg', '注册成功！正在为你切换到登录页面...', 'success');
+    e.target.reset();
+    setTimeout(() => switchTab('login'), 900);
+  });
+
+  /* ========== 登录 ========== */
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const username = fd.get('username').trim().toLowerCase();
+    const password = fd.get('password');
+
+    const users = getUsers();
+    const user  = users.find(u =>
+      (u.username.toLowerCase() === username || u.email.toLowerCase() === username) &&
+      u.hash === simpleHash(password)
+    );
+
+    if (!user) { showMsg('formMsg', '用户名或密码错误', 'error'); return; }
+
+    localStorage.setItem(AUTH_KEY, JSON.stringify({
+      username: user.username, email: user.email,
+      loggedInAt: new Date().toISOString()
+    }));
+
+    showMsg('formMsg', '登录成功，正在跳转...', 'success');
+    setTimeout(() => {
+      const back = new URLSearchParams(location.search).get('redirect') || 'index.html';
+      location.href = back;
+    }, 600);
+  });
+
+  /* ========== 退出 ========== */
+  function doLogout() { localStorage.removeItem(AUTH_KEY); location.href = 'login.html'; }
+  function goHome() { location.href = 'index.html'; }
+
+  /* 检查登录 */
+  const auth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+  if (auth) {
+    document.getElementById('formArea').style.display = 'none';
+    document.getElementById('loggedArea').style.display = '';
+    document.getElementById('hiUser').textContent = auth.username;
+  }
+  /* ========= 导航栏 active 高亮 ========= */
+  (function(){
+    var href = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      if(a.getAttribute('href') === href) a.classList.add('active');
+    });
+  })();
+
+</script>
+</body>
+</html>
